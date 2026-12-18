@@ -1,5 +1,16 @@
 # Basic Tutorial
 
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://ohara-lab-su.github.io/n10w02/en/tutorial.html)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://ohara-lab-su.github.io/n10w02/ja/tutorial.html)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fn10w02-181717?logo=github)](https://github.com/ohara-lab-su/n10w02/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/n10w02/ja/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
+
+カメラに直接接続する Windows PC には ORiN2 SDK と Canon Provider が必要です。
+gRPC を使う場合はサーバーとクライアントの両方に `grpc_frame` が必要です。
+以下の IP アドレスは環境に合わせて変更してください。
+
 このチュートリアルでは、N10-W02 ライブラリの基本的な考え方と利用方法を説明します。
 
 このライブラリは **Canon N10-W02** を Python から簡単に扱うことを目的としています。
@@ -132,16 +143,22 @@ Clientからそのまま呼び出す
 ローカル PC 上で直接利用する場合は
 
 ```python
-from n10w02 import N10W02Ctrl
+from pathlib import Path
+
+from n10w02.n10w02_ctrl import N10W02Ctrl
+from x_logger import XLogger
+
+logger = XLogger(log_level="info", logger_name="N10W02Ctrl")
 
 camera = N10W02Ctrl(
+    logger=logger,
     camera_ip="10.170.10.42",
 )
 
 image = camera.capture_bmp_bytes()
 
-with open("capture.bmp", "wb") as f:
-    f.write(image)
+if image is not False:
+    Path("capture.bmp").write_bytes(image)
 ```
 
 これだけで画像を取得できます。
@@ -154,8 +171,16 @@ with open("capture.bmp", "wb") as f:
 
 ```python
 from n10w02.grpc_server import n10w02_grpc_server
+from x_logger import XLogger
 
+logger = XLogger(
+    log_level="info",
+    logger_name="N10W02Server",
+    log_mode="rotate",
+    log_name="n10w02.log",
+)
 n10w02_grpc_server(
+    logger=logger,
     camera_ip="10.170.10.42",
     grpc_host="0.0.0.0",
     grpc_port=50051,
@@ -177,9 +202,13 @@ n10w02_grpc_server(
 別 PC から利用する場合は
 
 ```python
-from n10w02.grpc_client import N10W02GrpcClient
+from n10w02.grpc_server import N10W02GrpcClient
+from x_logger import XLogger
+
+logger = XLogger(log_level="info", logger_name="N10W02GrpcClient")
 
 client = N10W02GrpcClient(
+    logger=logger,
     server_ip="10.170.10.38",
     grpc_port=50051,
 )

@@ -1,5 +1,16 @@
 # Basic Tutorial
 
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://ohara-lab-su.github.io/n10w02/en/tutorial.html)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://ohara-lab-su.github.io/n10w02/ja/tutorial.html)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fn10w02-181717?logo=github)](https://github.com/ohara-lab-su/n10w02/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/n10w02/en/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
+
+Install the ORiN2 SDK and Canon Provider on the Windows PC connected to the
+camera. Both the gRPC server and client require `grpc_frame`. Replace the IP
+addresses below with those for your network.
+
 
 This tutorial explains the basic concepts and usage of the N10-W02 library.
 
@@ -118,16 +129,22 @@ There is no need to reimplement a client API.
 To use the camera directly on a local PC:
 
 ```python
-from n10w02 import N10W02Ctrl
+from pathlib import Path
+
+from n10w02.n10w02_ctrl import N10W02Ctrl
+from x_logger import XLogger
+
+logger = XLogger(log_level="info", logger_name="N10W02Ctrl")
 
 camera = N10W02Ctrl(
+    logger=logger,
     camera_ip="10.170.10.42",
 )
 
 image = camera.capture_bmp_bytes()
 
-with open("capture.bmp", "wb") as f:
-    f.write(image)
+if image is not False:
+    Path("capture.bmp").write_bytes(image)
 ```
 
 This is all that is needed to capture an image.
@@ -140,8 +157,16 @@ The server can be started with just a few lines:
 
 ```python
 from n10w02.grpc_server import n10w02_grpc_server
+from x_logger import XLogger
 
+logger = XLogger(
+    log_level="info",
+    logger_name="N10W02Server",
+    log_mode="rotate",
+    log_name="n10w02.log",
+)
 n10w02_grpc_server(
+    logger=logger,
     camera_ip="10.170.10.42",
     grpc_host="0.0.0.0",
     grpc_port=50051,
@@ -161,9 +186,13 @@ The server automatically performs:
 To access the camera from another PC:
 
 ```python
-from n10w02.grpc_client import N10W02GrpcClient
+from n10w02.grpc_server import N10W02GrpcClient
+from x_logger import XLogger
+
+logger = XLogger(log_level="info", logger_name="N10W02GrpcClient")
 
 client = N10W02GrpcClient(
+    logger=logger,
     server_ip="10.170.10.38",
     grpc_port=50051,
 )

@@ -7,35 +7,33 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/n10w02/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
+Capture BMP images from a Canon N10-W02 over gRPC.
 
-
-This is a minimal setup that exposes `N10W02Ctrl` directly through `grpc_frame`.
-
-## Changes
-
-BMP images are approximately 8 MB, exceeding the default 4 MB receive-message limit in gRPC Python.  
-Support for passing `grpc_options` has been added to `grpc_frame`, and the N10-W02 server and client are configured with a 64 MB limit.
-
-## Image Capture
-
-```python
-client = N10W02GrpcClient(
-    server_ip="127.0.0.1",
-    grpc_port=50051,
-    max_message_mb=64,
-)
-
-image = client.capture_bmp_bytes(focus=False)
-
-with open("capture.bmp", "wb") as f:
-    f.write(image)
-```
-
-## Server
+## Installation
 
 ```bash
-python n10w02_grpc_server.py
+pip install n10w02
 ```
 
-`N10W02Ctrl` is passed directly to `create_com_grpc_server()`.  
-EventBus, streaming, and image wrappers are not used.
+[Setup and server startup](https://ohara-lab-su.github.io/n10w02/en/tutorial.html)
+
+## Image capture
+
+This example assumes the server runs on the same PC. For a remote server,
+set `server_ip` to its IP address. Both ends default to a 64 MiB message
+limit to accommodate BMP images of about 8 MB. For continuous capture,
+use `client.stream_bmp_bytes()`.
+
+```python
+from pathlib import Path
+
+from n10w02.grpc_server import N10W02GrpcClient
+from x_logger import XLogger
+
+logger = XLogger(log_level="info", logger_name="N10W02GrpcClient")
+client = N10W02GrpcClient(server_ip="127.0.0.1", grpc_port=50051, logger=logger)
+image = client.capture_bmp_bytes()
+if image is not False:
+    Path("capture.bmp").write_bytes(image)
+    logger.info(f"Saved capture.bmp ({len(image)} bytes)")
+```
