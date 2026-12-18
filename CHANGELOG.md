@@ -1,5 +1,35 @@
 # Changelog
 
+[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/n10w02/blob/main/CHANGELOG.md)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](https://github.com/ohara-lab-su/n10w02/blob/main/CHANGELOG.ja.md)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fn10w02-181717?logo=github)](https://github.com/ohara-lab-su/n10w02/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/n10w02/en/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
+
+## v0.0.8, 2026-12-18
+
+- On Python 3.7 through 3.13, annotations on `N10W02Ctrl` are evaluated when
+  methods are defined. Code reading `__annotations__` directly should accept
+  type objects. Capture calls and the Python minimum (3.7) are unchanged.
+- Added project links to package metadata and updated the capture examples
+  and changelog links in both languages.
+
+## v0.0.7
+
+- Published the README, changelog and Pages tutorial in English and Japanese.
+
+## v0.0.6
+
+- Added an English README and language links.
+
+## v0.0.5
+
+- Automated PyPI publishing and updated dependency names to `xlogger-py` and
+  `ese774-frame`.
+- Switched the single-frame and streaming examples from cobotta4/server5 to
+  cobotta3/server4.
+
 ## v0.0.4, 2026-08-10, nakada
 
 - Extended gRPC image transfer functionality

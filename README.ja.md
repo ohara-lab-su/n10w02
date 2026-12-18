@@ -7,34 +7,32 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/n10w02/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/)
 
+Canon N10-W02 から gRPC で BMP 画像を取得します。
 
-`N10W02Ctrl` をそのまま `grpc_frame` に載せる最小構成である。
+## インストール
 
-## 修正点
+```bash
+pip install n10w02
+```
 
-BMP が 8 MB 程度になるため、gRPC Python の既定受信上限 4 MB に当たる。  
-`grpc_frame` に `grpc_options` を渡す口を追加し、N10-W02 の server/client では 64 MB を指定する。
+[セットアップとサーバー起動](https://ohara-lab-su.github.io/n10w02/ja/tutorial.html)
 
 ## 画像取得
 
+同じ PC でサーバーが起動している例です。別の PC の場合は `server_ip` をサーバーの IP に変更します。
+約 8 MB の BMP を転送できるよう、送受信上限の既定値は双方とも 64 MiB です。
+連続取得には `client.stream_bmp_bytes()` を使います。
+
 ```python
-client = N10W02GrpcClient(
-    server_ip="127.0.0.1",
-    grpc_port=50051,
-    max_message_mb=64,
-)
+from pathlib import Path
 
-image = client.capture_bmp_bytes(focus=False)
+from n10w02.grpc_server import N10W02GrpcClient
+from x_logger import XLogger
 
-with open("capture.bmp", "wb") as f:
-    f.write(image)
+logger = XLogger(log_level="info", logger_name="N10W02GrpcClient")
+client = N10W02GrpcClient(server_ip="127.0.0.1", grpc_port=50051, logger=logger)
+image = client.capture_bmp_bytes()
+if image is not False:
+    Path("capture.bmp").write_bytes(image)
+    logger.info(f"Saved capture.bmp ({len(image)} bytes)")
 ```
-
-## サーバー
-
-```bash
-python n10w02_grpc_server.py
-```
-
-`N10W02Ctrl` は `create_com_grpc_server()` に直接載せる。  
-EventBus、stream、画像ラッパーは使わない。
