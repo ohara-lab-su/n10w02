@@ -15,6 +15,11 @@
   DeviceProxy Factory is installed as a declared dependency.
   <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
 
+- Registered synchronous and asynchronous gRPC clients for
+  `N10W02Ctrl`. Select the device by name via the shared DeviceProxy
+  and update its type hints with `install-pyi.py`.
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.0.8, 2026-12-18
 
 - On Python 3.7 through 3.13, annotations on `N10W02Ctrl` are evaluated when
