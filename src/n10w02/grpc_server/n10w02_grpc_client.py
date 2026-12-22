@@ -7,12 +7,13 @@ The client is intentionally thin.  Remote methods are dynamically bound by
 grpc_frame.  N10W02Ctrl is not reimplemented on the client side.
 """
 
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 from typing import Any, Iterator, Optional
 
-from grpc_frame import GrpcClient
+from grpc_frame import SyncGrpcClient
 
 
-class N10W02GrpcClient(GrpcClient):
+class N10W02GrpcClient(SyncGrpcClient):
     """N10-W02 gRPC dynamic client."""
 
     def __init__(
