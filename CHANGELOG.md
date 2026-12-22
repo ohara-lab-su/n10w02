@@ -7,6 +7,14 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/n10w02/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
+## v0.0.9 (2026-12-22)
+
+- Exposed the installed distribution version through the package
+  `__version__` and `version.py`'s `version()`. Manage the version in
+  pyproject.toml.
+  DeviceProxy Factory is installed as a declared dependency.
+  <!-- modified by Kengo NAKADA (kengo.nakada@gmail.com) -->
+
 ## v0.0.8, 2026-12-18
 
 - On Python 3.7 through 3.13, annotations on `N10W02Ctrl` are evaluated when

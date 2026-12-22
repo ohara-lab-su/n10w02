@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "n10w02"
 
-version = "0.0.8"
+version = "0.0.9"
 
 description = "Python device control package for the Canon N10-W02 camera."
 authors = [
@@ -16,6 +16,8 @@ requires-python = ">=3.7"
 #requires-python = ">=3.8"
 #requires-python = ">=3.11"
 dependencies = [
+    # modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
+    "device-proxy-factory>=0.0.1",
     #"x_logger",
     "xlogger-py",
     "ese774-frame",
