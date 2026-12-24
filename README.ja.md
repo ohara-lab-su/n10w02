@@ -36,3 +36,7 @@ if image is not False:
     Path("capture.bmp").write_bytes(image)
     logger.info(f"Saved capture.bmp ({len(image)} bytes)")
 ```
+
+## 作者
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
